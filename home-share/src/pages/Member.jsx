@@ -2,33 +2,37 @@ import Sidbar from "../components/Layout/Sidbar";
 import member1 from '../assets/images/2.jpg';
 import member2 from '../assets/images/3.png';
 import member3 from '../assets/images/4.png';
-import {Trash } from "@animateicons/react/lucide";
+import {PlusIcon, Trash } from "@animateicons/react/lucide";
+import MobileMember from "../components/Members/MobileMember";
+import { useState } from "react";
 
 const memberData=[
-    {id:1,picture:member1,name:'hasib',share:'50%',status:'paid',role:'Admin',icon:<Trash size={16}/>},
-    {id:2,picture:member2,name:'somaya',share:'30%',status:'unpaid',role:'Member',icon:<Trash size={16}/>},
-    {id:3,picture:member3,name:'hasib',share:'20%',status:'paid',role:'Member',icon:<Trash size={16}/>},
+    {id:1,picture:member1,name:'hasib',share:'50%',status:'paid',role:'Admin',Email:'hasib@gmail.com' ,icon:<Trash size={16}/>},
+    {id:2,picture:member2,name:'somaya',share:'30%',status:'unpaid',role:'Member',Email:'somaya@gmail.com',icon:<Trash size={16}/>},
+    {id:3,picture:member3,name:'hasib',share:'20%',status:'paid',role:'manager',Email:'hasib@gmail.com',icon:<Trash size={16}/>},
 
 ]
 const head =['MEMBER','MONTHLY-SHRE','ROLE','STATUS','ACTION'];
 
 export default function Member(){
+
+    const [members,setMembers]=useState(memberData);
     return(
         <div className="min-h-screen flex">
             <div className="md:block hidden">
                 <Sidbar/>
             </div>
             <main className="flex-1 min-w-0 md:ml-77 mx-10 my-6">
-                <header className="flex justify-between">
+                <header className="flex justify-between my-8 md:my-0">
                     <div>
-                        <h1 className="font-bold text-2xl">Member</h1>
-                        <p>House members and their shares.</p>
+                        <h1 className="font-bold text-xl">Member</h1>
+                        <p>All members</p>
                     </div>
-                <button className="bg-blue-700 px-2 rounded h-10 shrink-0"> ➕Add Member</button>
+                <button className="bg-blue-700 px-2 rounded h-10 shrink-0 flex items-center"> <PlusIcon/>  Add Member</button>
                 </header>
 
             {/* ---- Members List ---- */}
-            <div className="my-5 rounded-2xl border border-white/20 bg-blue-900/30 p-4 sm:p-6">
+            <div className="hidden md:block my-5 rounded-2xl border border-white/20 bg-blue-900/30 p-4 sm:p-6">
 
             <div className="mb-5 gap-3">
                 <div>
@@ -99,13 +103,11 @@ export default function Member(){
                     </tr>
                     ))}
                 </tbody>
-
                 </table>
             </div>
             </div>
-
+            <MobileMember members={members} onDelete={(id)=>{setMembers(prev=> prev.filter( member=>member.id !== id))}}/>
             </main>
-            
         </div>
     );
 }
