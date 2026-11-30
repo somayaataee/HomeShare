@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import Dashbord from './pages/Dashbord'
 import Expenses from './pages/Expenses'
 import Member from './pages/Member';
+import MonthlyShare from './pages/MonthlyShare';
 function App() {
 
   return (
@@ -11,7 +12,7 @@ function App() {
       <Route path='/' element={<Dashbord/>}/>
       <Route path='/expenses' element={<Expenses/>}/>
       <Route path='/members' element={<Member/>}/>
-      {/* <Route path='/summary' element={<Dashbord/>}/> */}
+      <Route path='/monthly' element={<MonthlyShare/>}/>
       {/* <Route path='/settings' element={<Dashbord/>}/> */}
         
     </Routes>

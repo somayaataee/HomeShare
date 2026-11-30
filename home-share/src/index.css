@@ -17,5 +17,8 @@ body{
   .inputStyle{
     @apply border border-white my-2 p-4 rounded-2xl
   }
+  .inputAddMemberStyle{
+    @apply border border-white my-2 p-2 w-full rounded-2xl
+  }
 
 }

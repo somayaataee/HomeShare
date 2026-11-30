@@ -32,15 +32,10 @@ export default function Expenses() {
     setExpenses(expenses.filter((expen)=>expen.id !== id))
   }
     
-
   const Head =['Date','Description','Amount','PaidBy','Action'];
-
-
-  
 
   return (
     <>
-    
     <div className="min-h-screen flex">
         <div className="md:block hidden">
           <Sidbar />
@@ -55,43 +50,41 @@ export default function Expenses() {
                <button onClick={handleAddExpenses} className="bg-blue-700 px-2 rounded h-10 shrink-0">
                 ➕ Add Expenses</button>
             </header>
-                            {isModalOpen && <AddExpenses onClose={setisModalOpen} onSave={handleSaveExpenses}/>}
+              {isModalOpen && <AddExpenses onClose={setisModalOpen} onSave={handleSaveExpenses}/>}
 
               {/* ------ table of expenses------ */}
             <section className="border-white/30 border rounded-2xl overflow-hidden">
             {expenses.length === 0 ?(
-                      <div
-                      style={{ background: "var(--card)" }}
-                      className="rounded-2xl p-10 text-center"
-                    >
-                    <div className="mb-3 text-4xl">📝</div>
-                    <h3 className="font-bold">No Expenses yet</h3>
-                    <p className="mt-2 text-sm opacity-50">
-                      Add your first expenses and start being productive.
-                    </p>
+                  <div style={{ background: "var(--card)" }}
+                      className="rounded-2xl p-10 text-center">
+                        <div className="mb-3 text-4xl">📝</div>
+                        <h3 className="font-bold">No Expenses yet</h3>
+                        <p className="mt-2 text-sm opacity-50">
+                        Add your first expenses and start being productive.
+                      </p>
                  </div>
                 ):(
                   <table className=" rounded-2xl w-full bg-blue-900/40 ">
-                <thead className="bg-gray-500">
-                  <tr  className="">
-                  {Head.map((topHead)=>(
-                    <th key={topHead} className="td-Style">{topHead}</th>
-                  ))}
-                  </tr>
-                </thead>
-                <tbody className=" divide-y divide-gray-500">
-                  {expenses.map((expenItem)=>(
-                      <tr className="hover:bg-slate-400/20 hover:transition-transform hover:scale-[1.01] duration-200 p-4" key={expenItem.id}>
-                        <td className="td-Style">{expenItem.date}</td>
-                        <td className=" td-Style">{expenItem.description}</td>
-                        <td className="td-Style">{expenItem.amount}</td>
-                        <td className="td-Style">{expenItem.paidBy}</td>
-                        <td>
-                        <button onClick={()=>handleDeleteExpenses(expenItem.id)} className="bg-red-500/60 rounded-2xl px-5 py-2 my-2">{expenItem.action}</button>
-                        </td>
-                      </tr>
-                  ))}
-                </tbody>
+                      <thead className="bg-gray-500">
+                        <tr  className="">
+                        {Head.map((topHead)=>(
+                          <th key={topHead} className="td-Style">{topHead}</th>
+                        ))}
+                        </tr>
+                      </thead>
+                      <tbody className=" divide-y divide-gray-500">
+                        {expenses.map((expenItem)=>(
+                            <tr className="hover:bg-slate-400/20 hover:transition-transform hover:scale-[1.01] duration-200 p-4" key={expenItem.id}>
+                              <td className="td-Style">{expenItem.date}</td>
+                              <td className=" td-Style">{expenItem.description}</td>
+                              <td className="td-Style">{expenItem.amount}</td>
+                              <td className="td-Style">{expenItem.paidBy}</td>
+                              <td>
+                              <button onClick={()=>handleDeleteExpenses(expenItem.id)} className="bg-red-500/60 rounded-2xl px-5 py-2 my-2">{expenItem.action}</button>
+                              </td>
+                            </tr>
+                        ))}
+                      </tbody>
               </table>
                 )}
             </section>
