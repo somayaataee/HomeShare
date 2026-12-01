@@ -3,6 +3,7 @@ import Dashbord from './pages/Dashbord'
 import Expenses from './pages/Expenses'
 import Member from './pages/Member';
 import MonthlyShare from './pages/MonthlyShare';
+import Setting from './pages/Setting';
 function App() {
 
   return (
@@ -13,8 +14,7 @@ function App() {
       <Route path='/expenses' element={<Expenses/>}/>
       <Route path='/members' element={<Member/>}/>
       <Route path='/monthly' element={<MonthlyShare/>}/>
-      {/* <Route path='/settings' element={<Dashbord/>}/> */}
-        
+      <Route path='/settings' element={<Setting/>}/>
     </Routes>
     </BrowserRouter>
     </>
