@@ -4,6 +4,8 @@ import Expenses from './pages/Expenses'
 import Member from './pages/Member';
 import MonthlyShare from './pages/MonthlyShare';
 import Setting from './pages/Setting';
+import Logout from './pages/Logout';
+import Login from './pages/Login';
 function App() {
 
   return (
@@ -15,6 +17,8 @@ function App() {
       <Route path='/members' element={<Member/>}/>
       <Route path='/monthly' element={<MonthlyShare/>}/>
       <Route path='/settings' element={<Setting/>}/>
+      <Route path='/logout' element={<Logout/>}/>
+      <Route path='/login' element={<Login/>}/>
     </Routes>
     </BrowserRouter>
     </>

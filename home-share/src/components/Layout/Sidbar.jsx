@@ -31,7 +31,7 @@ export default function Sidbar(){
                     </li>
                 ))}
                 <hr className='text-white/14 my-8 mx-5' />
-                <li className="mt-10 flex pr-3 justify-baseline hover:bg-blue-600/80 hover:rounded-2xl p-3 hover:transition-all"><Link className='flex justify-baseline items-center'><LogOutIcon size={20}/> LogOut</Link> </li>
+                <li className="mt-10 flex pr-3 justify-baseline hover:bg-blue-600/80 hover:rounded-2xl p-3 hover:transition-all"><Link className='flex justify-baseline items-center' to='/logout' ><LogOutIcon size={20}/> LogOut</Link> </li>
             </ul>
          </div>
         </div>
